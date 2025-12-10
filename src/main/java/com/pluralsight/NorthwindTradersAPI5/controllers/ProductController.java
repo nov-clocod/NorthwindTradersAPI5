@@ -1,6 +1,7 @@
 package com.pluralsight.NorthwindTradersAPI5.controllers;
 
 import com.pluralsight.NorthwindTradersAPI5.dao.interfaces.IProductDAO;
+import com.pluralsight.NorthwindTradersAPI5.models.Category;
 import com.pluralsight.NorthwindTradersAPI5.models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -31,5 +32,10 @@ public class ProductController {
     @ResponseStatus(value = HttpStatus.CREATED)
     public Product addProduct(@RequestBody Product product) {
         return productDAO.addProduct(product);
+    }
+
+    @RequestMapping(path = "/products/{productID}", method = RequestMethod.PUT)
+    public void updateProduct(@PathVariable int productID, @RequestBody Product product) {
+        productDAO.update(productID, product);
     }
 }

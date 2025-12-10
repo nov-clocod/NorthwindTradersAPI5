@@ -32,4 +32,9 @@ public class CategoryController {
     public Category addCategory(@RequestBody Category category) {
         return categoryDAO.addCategory(category);
     }
+
+    @RequestMapping(path = "/categories/{categoryID}", method = RequestMethod.PUT)
+    public void updateProduct(@PathVariable int categoryID, @RequestBody Category category) {
+        categoryDAO.update(categoryID, category);
+    }
 }
