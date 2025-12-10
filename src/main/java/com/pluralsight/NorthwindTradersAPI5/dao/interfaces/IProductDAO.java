@@ -11,4 +11,6 @@ public interface IProductDAO {
     Product getProductByID(int productID);
 
     Product addProduct(Product product);
+
+    void update(int productID, Product product);
 }

@@ -103,4 +103,23 @@ public class JDBCCategoryDAO implements ICategoryDAO {
         }
         return category;
     }
+
+    @Override
+    public void update(int categoryID, Category category) {
+        String updateDataQuery = """
+                UPDATE categories
+                SET CategoryName = ?
+                WHERE CategoryID = ?
+                """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement updateStatement = connection.prepareStatement(updateDataQuery)) {
+            updateStatement.setString(1, category.getCategoryName());
+            updateStatement.setInt(2, categoryID);
+            updateStatement.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+    }
 }

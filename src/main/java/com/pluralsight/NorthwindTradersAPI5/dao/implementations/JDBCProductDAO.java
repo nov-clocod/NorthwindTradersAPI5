@@ -109,5 +109,26 @@ public class JDBCProductDAO implements IProductDAO {
         }
         return product;
     }
+
+    @Override
+    public void update(int productID, Product product) {
+        String updateDataQuery = """
+                UPDATE products
+                SET ProductName = ?, CategoryID = ?, UnitPrice = ?
+                WHERE ProductID = ?
+                """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement updateStatement = connection.prepareStatement(updateDataQuery)) {
+            updateStatement.setString(1, product.getProductName());
+            updateStatement.setInt(2, product.getCategoryID());
+            updateStatement.setDouble(3, product.getUnitPrice());
+            updateStatement.setInt(4, productID);
+            updateStatement.executeUpdate();
+        } catch (SQLException ex) {
+            System.out.println("Error occurred");
+            System.out.println(ex.getErrorCode());
+        }
+    }
 }
 

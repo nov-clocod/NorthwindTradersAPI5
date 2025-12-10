@@ -11,4 +11,6 @@ public interface ICategoryDAO {
     Category getCategoryByID(int categoryID);
 
     Category addCategory(Category category);
+
+    void update(int categoryID, Category category);
 }
